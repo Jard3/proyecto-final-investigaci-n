@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Resultado de Vogel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      padding: 40px;
+    }
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    td, th {
+      text-align: center;
+      vertical-align: middle;
+    }
+    .asignado {
+      background-color: #d1e7dd !important;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="text-center text-success mb-4">Resultado del Método de Vogel</h1>
+
+    <h4 class="mb-3">Costo total mínimo: 
+      <span class="badge bg-primary fs-5">{{ total_cost }}</span>
+    </h4>
+
+    <h5 class="text-secondary">Tabla de asignación:</h5>
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        {% for fila in allocation %}
+        <tr>
+          {% for valor in fila %}
+          <td class="{% if valor > 0 %}asignado{% endif %}">
+            {{ valor }}
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <div class="mt-4 text-center">
+      <a href="/" class="btn btn-outline-primary">← Volver a calcular</a>
+    </div>
+  </div>
+</body>
+</html>
